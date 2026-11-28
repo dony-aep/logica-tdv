@@ -28,8 +28,8 @@ Gemini: escribes «Si no llueve, salgo a correr» y la expresión aparece en el 
 para generar la tabla. Necesita una API key de
 [Google AI Studio](https://aistudio.google.com/apikey). Si la guardas, queda en el
 `localStorage` de tu navegador, y las peticiones van de ahí a Google sin pasar por ningún
-servidor de este proyecto. Los modelos Flash entran en el tier gratuito de la API; Gemini
-3.1 Pro es de pago.
+servidor de este proyecto. Gemini 4 Hydrogen y los modelos Flash entran en el tier
+gratuito de la API; Gemini 4 Argon, Neon y Carbon son de pago.
 
 ## Sintaxis
 

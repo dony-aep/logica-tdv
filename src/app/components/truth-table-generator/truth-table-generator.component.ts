@@ -31,18 +31,19 @@ export class TruthTableGeneratorComponent implements OnInit {
   readonly showApiKey = signal(false);
   readonly statement = signal('');
   readonly nlLoading = signal(false);
-  readonly selectedModel = signal('gemini-3.8-flash');
+  readonly selectedModel = signal('gemini-4-hydrogen');
 
-  // La serie 2.5 se quedó fuera porque los Flash de la serie 3 la superan y son igual de
-  // gratuitos. Google retiró además la fecha de apagado que le había anunciado, así que
-  // no hay ninguna que vigilar aquí.
+  // Gemini 4 Hydrogen es el único de la serie 4 con tier gratuito. Gemini 3.7 Flash y
+  // 3.5 Flash no aparecen porque la API ya redirige sus peticiones a 3.8 Flash y 3.6 Flash,
+  // y la serie 2.5 tampoco, porque los Flash de la serie 3 la superan y son igual de gratuitos.
   readonly availableModels: { id: string; label: string; tier: 'free' | 'paid' }[] = [
+    { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen', tier: 'free' },
     { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', tier: 'free' },
-    { id: 'gemini-3.7-flash', label: 'Gemini 3.7 Flash', tier: 'free' },
     { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash', tier: 'free' },
-    { id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash', tier: 'free' },
     { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite', tier: 'free' },
-    { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro', tier: 'paid' },
+    { id: 'gemini-4-argon', label: 'Gemini 4 Argon', tier: 'paid' },
+    { id: 'gemini-4-neon', label: 'Gemini 4 Neon', tier: 'paid' },
+    { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon', tier: 'paid' },
   ];
 
   ngOnInit(): void {
