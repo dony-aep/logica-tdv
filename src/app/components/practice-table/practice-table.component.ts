@@ -1,17 +1,19 @@
 import { Component, ElementRef, viewChild, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TruthTableService, PracticeTableData } from '../../services/truth-table.service';
+import { HelpModalComponent } from '../help-modal/help-modal.component';
 
 @Component({
   selector: 'app-practice-table',
-  imports: [FormsModule],
+  imports: [FormsModule, HelpModalComponent],
   templateUrl: './practice-table.component.html',
-  styleUrls: ['./practice-table.component.css']
+  styleUrl: './practice-table.component.css'
 })
 export class PracticeTableComponent {
   private readonly truthTableService = inject(TruthTableService);
 
   readonly exprInput = viewChild<ElementRef<HTMLInputElement>>('exprInput');
+  readonly helpButton = viewChild<ElementRef<HTMLButtonElement>>('helpButton');
 
   readonly expression = signal('');
   readonly status = signal<{ message: string; type: string }>({ message: '', type: '' });
@@ -58,6 +60,7 @@ export class PracticeTableComponent {
 
   closeHelpModal(): void {
     this.isHelpModalVisible.set(false);
+    this.helpButton()?.nativeElement.focus();
   }
 
   startPractice(): void {
@@ -73,10 +76,20 @@ export class PracticeTableComponent {
       
       this.setStatus(`Tabla generada para "${practiceShell.finalExpr}". ¡Completa los valores!`, "ok");
 
-    } catch (e: any) {
-      this.setStatus(e.message || "Error al procesar la expresión.", "err");
+    } catch (e: unknown) {
+      this.setStatus(e instanceof Error && e.message ? e.message : "Error al procesar la expresión.", "err");
       this.practiceData.set(null);
     }
+  }
+
+  practiceCellLabel(rowIndex: number, colIndex: number): string {
+    const value = this.userPracticeInputs()[rowIndex][colIndex];
+    const valueText = value === null ? 'sin rellenar' : value ? 'V' : 'F';
+    const status = this.verificationStatus()[rowIndex][colIndex];
+    const result = this.isPracticeVerified() && status !== 'unfilled'
+      ? status === 'correct' ? ', correcto' : ', incorrecto'
+      : '';
+    return `Fila ${rowIndex + 1}, P${colIndex + 1}: ${valueText}${result}`;
   }
 
   togglePracticeCellValue(rowIndex: number, colIndex: number): void {

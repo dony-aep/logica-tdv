@@ -5,6 +5,14 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Fixed
+
+- El modal de ayuda se cierra con Escape, mantiene el foco dentro mientras está abierto y lo devuelve al botón de ayuda al cerrarse
+- Los lectores de pantalla anuncian cada celda del modo práctica con su fila, su paso, su valor y, tras verificar, si es correcta o incorrecta. Antes ese resultado solo se distinguía por el color
+- El campo de expresión, el grupo de operadores y el selector de modelos tienen nombre accesible, el modo y el modelo activos se anuncian como seleccionados, y los nombres de los iconos (`visibility`, `close`...) ya no se leen dentro de los botones
+
 ## [2.5.0] - 2026-11-27
 
 ### Added

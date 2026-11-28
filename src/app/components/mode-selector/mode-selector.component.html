@@ -1,12 +1,12 @@
 <nav class="mode-selector">
   <div class="mode-track">
     <div class="mode-indicator" [class.right]="selectedMode() === 'generate'"></div>
-    <button class="mode-btn" [class.active]="selectedMode() === 'practice'" (click)="selectMode('practice')">
-      <span class="material-symbols-outlined">school</span>
+    <button class="mode-btn" [class.active]="selectedMode() === 'practice'" [attr.aria-current]="selectedMode() === 'practice' ? 'page' : null" (click)="selectMode('practice')">
+      <span class="material-symbols-outlined" aria-hidden="true">school</span>
       <span class="mode-label">Práctica</span>
     </button>
-    <button class="mode-btn" [class.active]="selectedMode() === 'generate'" (click)="selectMode('generate')">
-      <span class="material-symbols-outlined">functions</span>
+    <button class="mode-btn" [class.active]="selectedMode() === 'generate'" [attr.aria-current]="selectedMode() === 'generate' ? 'page' : null" (click)="selectMode('generate')">
+      <span class="material-symbols-outlined" aria-hidden="true">functions</span>
       <span class="mode-label">Generador</span>
     </button>
   </div>

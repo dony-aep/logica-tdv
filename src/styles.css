@@ -78,10 +78,10 @@ html, body {
   overflow-x: hidden;
 }
 
-main { max-width: 1400px; margin: 0 auto; padding: 16px; overflow-x: hidden; box-sizing: border-box; width: 100%; }
+main, :where(.generator, .practice) { max-width: 1400px; margin: 0 auto; padding: 16px; overflow-x: hidden; box-sizing: border-box; width: 100%; }
 
 @media (max-width: 640px) {
-  main {
+  main, :where(.generator, .practice) {
     padding: 12px;
   }
 }

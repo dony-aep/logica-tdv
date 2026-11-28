@@ -1,11 +1,11 @@
-<main class="generator">
+<div class="generator">
   <div class="content-column">
 
     <!-- AI Section (collapsible) -->
     <details class="section collapsible">
       <summary class="section-toggle">
-        <span class="material-symbols-outlined toggle-chevron">expand_more</span>
-        <span class="material-symbols-outlined toggle-icon">auto_awesome</span>
+        <span class="material-symbols-outlined toggle-chevron" aria-hidden="true">expand_more</span>
+        <span class="material-symbols-outlined toggle-icon" aria-hidden="true">auto_awesome</span>
         <span class="toggle-text">Enunciado a Expresión</span>
         <span class="badge">IA</span>
       </summary>
@@ -14,8 +14,8 @@
           <label class="field-label" for="apikey">API Key de Gemini</label>
           <div class="field-row">
             <input id="apikey" class="input" [type]="showApiKey() ? 'text' : 'password'" placeholder="GEMINI_API_KEY" [ngModel]="apiKey()" (ngModelChange)="apiKey.set($event)" />
-            <button class="btn-icon" type="button" (click)="showApiKey.set(!showApiKey())" [attr.title]="showApiKey() ? 'Ocultar' : 'Mostrar'">
-              <span class="material-symbols-outlined">{{ showApiKey() ? 'visibility_off' : 'visibility' }}</span>
+            <button class="btn-icon" type="button" (click)="showApiKey.set(!showApiKey())" [attr.aria-label]="showApiKey() ? 'Ocultar API Key' : 'Mostrar API Key'" [attr.title]="showApiKey() ? 'Ocultar' : 'Mostrar'">
+              <span class="material-symbols-outlined" aria-hidden="true">{{ showApiKey() ? 'visibility_off' : 'visibility' }}</span>
             </button>
           </div>
           <div class="field-actions">
@@ -24,17 +24,17 @@
           </div>
           <p class="field-hint">
             {{ hasApiKey() ? 'API Key configurada' : 'No configurada' }}
-            · <a class="inline-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Obtener clave <span class="material-symbols-outlined inline-link-icon">open_in_new</span></a>
+            · <a class="inline-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Obtener clave <span class="material-symbols-outlined inline-link-icon" aria-hidden="true">open_in_new</span></a>
           </p>
         </div>
 
         <div class="divider"></div>
 
         <div class="field" [class.disabled]="!hasApiKey()">
-          <label class="field-label">Modelo</label>
-          <div class="model-selector">
+          <span id="model-label" class="field-label">Modelo</span>
+          <div class="model-selector" role="group" aria-labelledby="model-label">
             @for (m of availableModels; track m.id) {
-              <button class="model-option" [class.active]="selectedModel() === m.id" (click)="selectedModel.set(m.id)">
+              <button class="model-option" type="button" [attr.aria-pressed]="selectedModel() === m.id" [class.active]="selectedModel() === m.id" (click)="selectedModel.set(m.id)">
                 <span class="model-name">{{ m.label }}</span>
                 <span class="model-tier" [class.tier-free]="m.tier === 'free'" [class.tier-paid]="m.tier === 'paid'">{{ m.tier === 'free' ? 'Gratis' : 'Pago' }}</span>
               </button>
@@ -61,19 +61,19 @@
 
     <!-- Expression Input (Primary) -->
     <section class="section">
-      <span class="section-label">Expresión lógica</span>
+      <label class="section-label" for="expr">Expresión lógica</label>
       <div class="expression-input">
         <input #exprInput id="expr" class="input input-expr" type="text"
                placeholder="¬(p ∨ q) → r"
                spellcheck="false" [ngModel]="expression()" (ngModelChange)="expression.set($event)" (keydown)="onKeydown($event)" />
         @if (expression()) {
           <button class="clear-btn" (click)="clearExpression()" aria-label="Limpiar expresión">
-            <span class="material-symbols-outlined">close</span>
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
           </button>
         }
       </div>
 
-      <div class="operator-grid" aria-label="Operadores">
+      <div class="operator-grid" role="group" aria-label="Operadores">
         <button class="op-btn" (click)="insertText('¬')" title="Negación">¬</button>
         <button class="op-btn" (click)="insertText('∧')" title="Conjunción">∧</button>
         <button class="op-btn" (click)="insertText('∨')" title="Disyunción">∨</button>
@@ -85,13 +85,13 @@
         <button class="op-btn" (click)="insertText(']')" title="]"> ] </button>
         <button class="op-btn" (click)="insertText('{')" title="{{ '{' }}">{{ '{' }}</button>
         <button class="op-btn" (click)="insertText('}')" title="{{ '}' }}">{{ '}' }}</button>
-        <button class="op-btn op-help" (click)="openHelpModal()" title="Ayuda" aria-label="Ayuda">
-          <span class="material-symbols-outlined">help_outline</span>
+        <button #helpButton class="op-btn op-help" (click)="openHelpModal()" title="Ayuda" aria-label="Ayuda">
+          <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
         </button>
       </div>
 
       <button class="btn-generate" (click)="generateTable()" title="Generar tabla (Enter)">
-        <span class="material-symbols-outlined">table_chart</span>
+        <span class="material-symbols-outlined" aria-hidden="true">table_chart</span>
         Generar tabla
       </button>
 
@@ -114,8 +114,8 @@
     <!-- Quick Guide (collapsible) -->
     <details class="section collapsible">
       <summary class="section-toggle">
-        <span class="material-symbols-outlined toggle-chevron">expand_more</span>
-        <span class="material-symbols-outlined toggle-icon">menu_book</span>
+        <span class="material-symbols-outlined toggle-chevron" aria-hidden="true">expand_more</span>
+        <span class="material-symbols-outlined toggle-icon" aria-hidden="true">menu_book</span>
         <span class="toggle-text">Guía Rápida</span>
       </summary>
       <div class="section-body guide-body">
@@ -195,42 +195,8 @@
     }
 
   </div>
-</main>
+</div>
 
-<!-- Help Modal -->
 @if (isHelpModalVisible()) {
-  <div class="modal-backdrop" (click)="closeHelpModal()">
-    <div class="modal" (click)="$event.stopPropagation()">
-      <header class="modal-header">
-        <h2 class="modal-title">Operadores Lógicos</h2>
-        <button class="btn-icon" (click)="closeHelpModal()" aria-label="Cerrar">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </header>
-      <div class="modal-body">
-        <dl class="modal-list">
-          <div class="modal-item">
-            <dt>¬ Negación</dt>
-            <dd>Invierte el valor de verdad.</dd>
-          </div>
-          <div class="modal-item">
-            <dt>∧ Conjunción</dt>
-            <dd>Verdadero solo si ambos operandos son verdaderos.</dd>
-          </div>
-          <div class="modal-item">
-            <dt>∨ Disyunción</dt>
-            <dd>Verdadero si al menos uno es verdadero.</dd>
-          </div>
-          <div class="modal-item">
-            <dt>→ Condicional</dt>
-            <dd>Falso solo si el antecedente es verdadero y el consecuente falso.</dd>
-          </div>
-          <div class="modal-item">
-            <dt>↔ Bicondicional</dt>
-            <dd>Verdadero si ambos tienen el mismo valor de verdad.</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </div>
+  <app-help-modal (closed)="closeHelpModal()" />
 }

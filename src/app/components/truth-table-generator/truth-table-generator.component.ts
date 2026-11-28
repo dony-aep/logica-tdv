@@ -3,10 +3,11 @@ import { FormsModule } from '@angular/forms';
 import { TruthTableService, TableData, Step } from '../../services/truth-table.service';
 import { ActivatedRoute } from '@angular/router';
 import { GeminiService } from '../../services/gemini.service';
+import { HelpModalComponent } from '../help-modal/help-modal.component';
 
 @Component({
   selector: 'app-truth-table-generator',
-  imports: [FormsModule],
+  imports: [FormsModule, HelpModalComponent],
   templateUrl: './truth-table-generator.component.html',
   styleUrl: './truth-table-generator.component.css'
 })
@@ -16,6 +17,7 @@ export class TruthTableGeneratorComponent implements OnInit {
   private readonly gemini = inject(GeminiService);
 
   readonly exprInput = viewChild<ElementRef<HTMLInputElement>>('exprInput');
+  readonly helpButton = viewChild<ElementRef<HTMLButtonElement>>('helpButton');
 
   readonly expression = signal('');
   readonly status = signal<{ message: string; type: string }>({ message: '', type: '' });
@@ -73,8 +75,8 @@ export class TruthTableGeneratorComponent implements OnInit {
       const total = data.rows.length;
       const finalText = data.steps.length ? ` | Resultado: ${data.finalExpr}` : "";
       this.setStatus(`Tabla generada: ${total} filas.${finalText}`, "ok");
-    } catch (e: any) {
-      this.setStatus(e.message || "Error al procesar la expresión.", "err");
+    } catch (e: unknown) {
+      this.setStatus(e instanceof Error && e.message ? e.message : "Error al procesar la expresión.", "err");
       this.tableData.set(null);
     }
   }
@@ -140,10 +142,10 @@ export class TruthTableGeneratorComponent implements OnInit {
     const sources = new Set<number>();
     
     step.args.forEach(arg => {
-      if (arg.kind === 'var' && arg.name) {
+      if (arg.kind === 'var') {
         const varIndex = data.vars.indexOf(arg.name);
         if (varIndex > -1) sources.add(varIndex);
-      } else if (arg.kind === 'step' && arg.idx !== undefined) {
+      } else if (arg.kind === 'step') {
         sources.add(data.vars.length + arg.idx);
       }
     });
@@ -161,6 +163,7 @@ export class TruthTableGeneratorComponent implements OnInit {
 
   closeHelpModal(): void {
     this.isHelpModalVisible.set(false);
+    this.helpButton()?.nativeElement.focus();
   }
 
   escapeHtml(s: string): string {
@@ -208,8 +211,8 @@ export class TruthTableGeneratorComponent implements OnInit {
       this.expression.set(clean);
       try { localStorage.setItem('LAST_GENERATED_EXPR', this.expression()); } catch {}
       this.setNlStatus('Expresión generada.', 'ok');
-    } catch (e: any) {
-      this.setNlStatus(e?.message || 'Error al generar la expresión.', 'err');
+    } catch (e: unknown) {
+      this.setNlStatus(e instanceof Error && e.message ? e.message : 'Error al generar la expresión.', 'err');
     } finally {
       this.nlLoading.set(false);
     }

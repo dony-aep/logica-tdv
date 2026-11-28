@@ -149,31 +149,6 @@
 }
 
 /* ─── Buttons ─── */
-.btn-icon {
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--muted);
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-}
-
-.btn-icon:hover {
-  color: var(--text);
-  background: var(--chip);
-  border-color: var(--text);
-}
-
-.btn-icon .material-symbols-outlined {
-  font-size: 20px;
-}
-
 .btn-generate {
   display: inline-flex;
   align-items: center;
@@ -357,83 +332,6 @@
   justify-content: flex-end;
 }
 
-/* ─── Modal ─── */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  backdrop-filter: blur(8px);
-  animation: modal-backdrop-in 0.2s ease;
-}
-
-@keyframes modal-backdrop-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-.modal {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 28px;
-  width: 90%;
-  max-width: 440px;
-  animation: modal-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes modal-in {
-  from { opacity: 0; transform: translateY(8px) scale(0.97); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-}
-
-.modal-title {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.3px;
-  margin: 0;
-  color: var(--text);
-}
-
-.modal-list {
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.modal-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.modal-item dt {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.modal-item dd {
-  margin: 0;
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
 /* ─── Responsive ─── */
 @media (max-width: 640px) {
   .content-column {
@@ -458,10 +356,6 @@
 
   .input.input-expr {
     font-size: 16px;
-  }
-
-  .modal {
-    padding: 20px;
   }
 
   .table-container {

@@ -1,0 +1,34 @@
+<div class="modal-backdrop" (click)="closed.emit()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" (click)="$event.stopPropagation()">
+    <header class="modal-header">
+      <h2 id="help-modal-title" class="modal-title">Operadores Lógicos</h2>
+      <button #closeButton class="btn-icon" type="button" (click)="closed.emit()" aria-label="Cerrar">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="modal-body">
+      <dl class="modal-list">
+        <div class="modal-item">
+          <dt>¬ Negación</dt>
+          <dd>Invierte el valor de verdad.</dd>
+        </div>
+        <div class="modal-item">
+          <dt>∧ Conjunción</dt>
+          <dd>Verdadero solo si ambos operandos son verdaderos.</dd>
+        </div>
+        <div class="modal-item">
+          <dt>∨ Disyunción</dt>
+          <dd>Verdadero si al menos uno es verdadero.</dd>
+        </div>
+        <div class="modal-item">
+          <dt>→ Condicional</dt>
+          <dd>Falso solo si el antecedente es verdadero y el consecuente falso.</dd>
+        </div>
+        <div class="modal-item">
+          <dt>↔ Bicondicional</dt>
+          <dd>Verdadero si ambos tienen el mismo valor de verdad.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</div>
