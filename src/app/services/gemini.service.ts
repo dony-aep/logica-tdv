@@ -1,9 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { GoogleGenAI } from '@google/genai';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class GeminiService {
 
   async getExpressionFromStatement(apiKey: string, statement: string, model = 'gemini-4-hydrogen'): Promise<string> {
@@ -87,7 +85,7 @@ Devuelve solo la expresión, nada más:`;
       contents: prompt,
     });
 
-    return (result as any).text?.trim() ?? '';
+    return result.text?.trim() ?? '';
   }
 }
 

@@ -1,12 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 
 // --- Interfaces ---
-export interface StepArg {
-  kind: 'var' | 'step';
-  name?: string;
-  idx?: number;
-  expr: string;
-}
+export type StepArg =
+  | { kind: 'var'; name: string; expr: string }
+  | { kind: 'step'; idx: number; expr: string };
 export interface Step {
   op: string;
   expr: string;
@@ -31,9 +28,7 @@ export interface PracticeTableData {
 }
 
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class TruthTableService {
 
   // --- API Pública ---
@@ -61,8 +56,8 @@ export class TruthTableService {
   public evalSteps(steps: Step[], env: { [key: string]: boolean }): boolean[] {
     const results = new Array<boolean>(steps.length);
     const valueOf = (node: StepArg): boolean => {
-      if (node.kind === "var") return !!env[node.name!];
-      if (node.kind === "step") return results[node.idx!];
+      if (node.kind === "var") return !!env[node.name];
+      if (node.kind === "step") return results[node.idx];
       throw new Error("Nodo desconocido");
     };
     for (let i = 0; i < steps.length; i++) {
