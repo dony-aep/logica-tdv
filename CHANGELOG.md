@@ -5,6 +5,26 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [2.5.0] - 2026-11-27
+
+### Added
+
+- Gemini 4 en el selector de IA: Gemini 4 Hydrogen (`gemini-4-hydrogen`), dentro del tier gratuito, y Gemini 4 Argon (`gemini-4-argon`), Gemini 4 Neon (`gemini-4-neon`) y Gemini 4 Carbon (`gemini-4-carbon`), de pago
+
+### Changed
+
+- Modelo por defecto cambiado de `gemini-3.8-flash` a `gemini-4-hydrogen`, el único de la serie 4 con tier gratuito, alineado entre el componente y `GeminiService`
+
+### Removed
+
+- Retirados del selector `gemini-3.7-flash` y `gemini-3.5-flash`. Google los quitó de AI Studio y la API redirige sus peticiones a `gemini-3.8-flash` y `gemini-3.6-flash`, que siguen en la lista
+- Retirado `gemini-3.1-pro-preview`, un modelo de pago en preview al que reemplazan los tres Gemini 4 de pago
+
+### Security
+
+- `fast-uri` sube a `3.1.9` y cierra las 4 alertas abiertas de Dependabot (GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h y GHSA-333x-w4r6-6crp). Llega por `@angular/cli` a través de `ajv` y solo afecta al tooling de desarrollo
+- Retirado el override de `vite`: `@angular/build@22.3.0` ya depende de `vite` `8.3.8`, que incluye los arreglos por los que se añadió en la 2.3.0
+
 ## [2.4.1] - 2026-10-23
 
 ### Fixed
